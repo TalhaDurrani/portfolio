@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Layout, Code2, Layers, Shield, Globe, Database, Zap, Smartphone, Search, CheckCircle2 } from 'lucide-react';
+import { Layout, Code2, Layers, Shield, Globe, Database, Zap, Smartphone, Search, CheckCircle2, Globe2 } from 'lucide-react';
 
 const ExpertisePage = () => {
   const categories = [
@@ -27,6 +27,13 @@ const ExpertisePage = () => {
       description: "Certified expertise in business logic optimization. I transform complex workflows into streamlined, automated digital engines.",
       skills: ["Financial Engineering", "Supply Chain Automation", "Custom Module Dev", "API Logic"],
       tools: ["Python / OWL", "Odoo Enterprise", "PostgreSQL", "JSON-RPC"]
+    },
+    {
+      title: "WordPress / CMS Architecture",
+      icon: Globe2,
+      description: "High-performance headless CMS and enterprise WordPress deployments. Focused on security, SEO dominance, and sub-second page loads.",
+      skills: ["Headless WP Architecture", "Custom Block Development", "Performance Tuning", "Multi-site Network"],
+      tools: ["WP-CLI / Bedrock", "Advanced Custom Fields", "ElasticSearch", "Redis Caching"]
     }
   ];
 
@@ -39,9 +46,9 @@ const ExpertisePage = () => {
           className="max-w-4xl mb-32"
         >
           <h1 className="text-[10px] uppercase tracking-[0.6em] text-primary font-bold mb-8">Capabilities Matrix</h1>
-          <h2 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.8] mb-12 leading-none">The Tech <br /><span className="text-gradient">Ecosystem.</span></h2>
+          <h2 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.8] mb-12">The Tech <br /><span className="text-gradient">Ecosystem.</span></h2>
           <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed">
-            A specialized suite of technical proficiencies engineered for the modern enterprise. I solve complexity through precision architecture.
+            A specialized suite of technical proficiencies engineered for the modern enterprise. I solve complexity through precision architecture and strategic deployment.
           </p>
         </motion.div>
 
@@ -102,7 +109,7 @@ const ExpertisePage = () => {
                   <div className="space-y-2">
                     <h5 className="text-[9px] uppercase tracking-[0.3em] font-black text-secondary">Security Protocol</h5>
                     <p className="text-xs text-muted-foreground leading-relaxed font-light italic">
-                      Validated against modern security standards and optimized for global scale.
+                      Validated against modern security standards and optimized for global scale. This stack ensures data integrity across all territory boundaries.
                     </p>
                   </div>
                 </div>
@@ -111,11 +118,37 @@ const ExpertisePage = () => {
           ))}
         </div>
 
+        {/* Strategic Methodology Section - Increased Length */}
+        <section className="mt-48 py-32 border-y border-white/5">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-20">
+            <div className="lg:col-span-1 space-y-6">
+              <h3 className="text-4xl font-bold tracking-tighter">Strategic <br />Execution.</h3>
+              <p className="text-muted-foreground font-light text-sm leading-relaxed">
+                My methodology is rooted in industrial-grade reliability. I don't just build features; I architect solutions that stand the test of high-concurrency and global scale.
+              </p>
+            </div>
+            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-10">
+              {[
+                { title: "Discovery & Audit", desc: "A deep technical dive into your existing infrastructure and business logic to identify bottlenecks and opportunities for optimization." },
+                { title: "Architectural Mapping", desc: "Defining the blueprint for your ecosystem, ensuring every component communicates seamlessly with zero friction." },
+                { title: "Precision Engineering", desc: "Crafting clean, type-safe, and modular code that is documented for long-term maintenance and future scalability." },
+                { title: "Validation & Launch", desc: "Rigorous multi-territory testing to ensure visual parity and structural integrity across all platforms and devices." }
+              ].map((step, i) => (
+                <div key={i} className="space-y-3">
+                  <span className="text-primary font-black text-xs">PHASE 0{i+1}</span>
+                  <h4 className="text-xl font-bold tracking-tight">{step.title}</h4>
+                  <p className="text-muted-foreground text-xs leading-relaxed font-light">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Strategic Footprint */}
         <motion.section 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          className="mt-48 py-32 border-t border-white/5 text-center space-y-20"
+          className="py-32 text-center space-y-20"
         >
           <div className="space-y-6 max-w-2xl mx-auto">
             <h3 className="text-5xl md:text-7xl font-bold tracking-tighter">Global <br />Deployment.</h3>

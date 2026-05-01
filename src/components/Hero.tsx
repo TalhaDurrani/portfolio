@@ -41,8 +41,8 @@ const Hero = () => {
                 <span className="text-gradient">Digital Legacy.</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl">
-                I build high-performance <span className="text-white font-medium border-b border-primary/40 pb-0.5">Next.js Ecosystems</span> and 
-                enterprise <span className="text-white font-medium border-b border-secondary/40 pb-0.5">Odoo Architectures</span>. Logic meets art in every line of code I write.
+                I build high-performance <span className="text-white font-medium border-b border-primary/40 pb-0.5">Next.js Ecosystems</span>, 
+                enterprise <span className="text-white font-medium border-b border-secondary/40 pb-0.5">Odoo Architectures</span>, and high-impact <span className="text-white font-medium border-b border-primary/40 pb-0.5">WordPress Platforms</span>.
               </p>
             </div>
 
@@ -72,24 +72,26 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Side: The Luminous Artifact (Resized) */}
+          {/* Right Side: The Luminous Artifact (Optimized Size with Cobalt Overlay) */}
           <motion.div
             style={{ y: y1 }}
             initial={{ opacity: 0, scale: 0.95, rotateY: 20 }}
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="relative hidden lg:block max-w-[450px] mx-auto"
+            className="relative hidden lg:block max-w-[400px] mx-auto w-full"
           >
-            <div className="relative aspect-[3/4] rounded-[3rem] overflow-hidden cyber-glass border-white/10 group shadow-2xl">
+            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden cyber-glass border-white/10 group shadow-2xl">
               <Image 
                 src={heroImage?.imageUrl || "https://picsum.photos/seed/talha/800/1000"} 
                 alt="Talha Durrani - Digital Architect"
                 fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-110 brightness-[0.85] group-hover:brightness-100 grayscale-[40%] group-hover:grayscale-0"
+                className="object-cover transition-transform duration-1000 group-hover:scale-110 brightness-[0.7] group-hover:brightness-[0.85] grayscale-[20%] group-hover:grayscale-0"
                 priority
                 data-ai-hint="professional architect"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90" />
+              {/* Divine Overlay: Cobalt to Transparent */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/30 via-transparent to-secondary/10 opacity-60 mix-blend-overlay group-hover:opacity-40 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90" />
               
               {/* Floating Luminous Widgets */}
               <motion.div 
@@ -116,7 +118,7 @@ const Hero = () => {
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
                     <Layers className="text-secondary w-4 h-4" />
-                    <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-white/80">ERP Active</span>
+                    <span className="text-[9px] uppercase tracking-[0.2em] font-bold text-white/80">CMS Active</span>
                   </div>
                   <div className="flex gap-1">
                     {[1, 2, 3, 4].map(i => (

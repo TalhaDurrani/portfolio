@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "hero-portrait",
-      "description": "Professional digital architect visualization",
-      "imageUrl": "https://picsum.photos/seed/talha-hero/1200/1600",
-      "imageHint": "professional tech architect"
+      "description": "Professional architect portrait with high-tech cobalt overlay",
+      "imageUrl": "https://picsum.photos/seed/talha-pro/1200/1600",
+      "imageHint": "professional man portrait"
     },
     {
       "id": "process-discovery",
