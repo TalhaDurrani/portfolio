@@ -1,136 +1,142 @@
-
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Activity, Cpu, ArrowRight, Zap, Database, Layers } from 'lucide-react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Activity, Cpu, Zap, Layers, ChevronRight, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const Hero = () => {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-portrait');
+  const { scrollY } = useScroll();
+  const y1 = useTransform(scrollY, [0, 500], [0, 200]);
 
   return (
-    <div className="relative min-h-screen flex items-center pt-24 overflow-hidden bg-background">
-      {/* Dynamic Grid Background */}
-      <div className="absolute inset-0 grid-pattern opacity-10 pointer-events-none" />
+    <div className="relative min-h-screen flex items-center pt-32 lg:pt-20 overflow-hidden bg-background">
+      {/* Dynamic Background Elements */}
+      <div className="absolute inset-0 grid-pattern opacity-20 pointer-events-none" />
+      <div className="absolute top-1/4 -left-1/4 w-[60%] h-[60%] bg-primary/5 blur-[120px] rounded-full animate-pulse pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-1/4 w-[60%] h-[60%] bg-secondary/5 blur-[120px] rounded-full animate-pulse-slow pointer-events-none" />
       
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
           
-          {/* Left Side: Content */}
+          {/* Left Side: Strategic Narrative */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -60 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="space-y-10"
+            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-12 lg:pr-12"
           >
-            <div className="inline-flex items-center gap-3 cyber-glass px-6 py-2 rounded-full text-[10px] tracking-[0.4em] uppercase text-primary border-primary/20">
-              <Activity className="w-3 h-3 animate-pulse" />
-              Strategic Architect 0.1
+            <div className="inline-flex items-center gap-4 cyber-glass px-5 py-2 rounded-full text-[9px] md:text-[10px] tracking-[0.4em] uppercase text-primary border-primary/20 shadow-lg shadow-primary/5">
+              <Activity className="w-3 h-3 animate-pulse text-secondary" />
+              Strategic Architect 2.0
             </div>
 
-            <div className="space-y-6">
-              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9] text-white">
+            <div className="space-y-8">
+              <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter leading-[0.85] text-white">
                 Engineering <br />
-                <span className="text-gradient">Digital Dominance.</span>
+                <span className="text-gradient">Digital Legacy.</span>
               </h1>
-              <p className="text-xl md:text-2xl text-muted-foreground font-light leading-relaxed max-w-xl">
-                I build high-performance <span className="text-white font-medium underline decoration-primary/30 underline-offset-4">Next.js Ecosystems</span> and 
-                certified <span className="text-white font-medium underline decoration-secondary/30 underline-offset-4">Odoo ERP Orchestrations</span> that bridge the gap between 
-                complex logic and human intuition.
+              <p className="text-lg md:text-2xl text-muted-foreground font-light leading-relaxed max-w-2xl">
+                I orchestrate high-performance <span className="text-white font-medium border-b border-primary/40 pb-0.5">Next.js Ecosystems</span> and 
+                enterprise <span className="text-white font-medium border-b border-secondary/40 pb-0.5">Odoo Architectures</span> that transform complex business logic into intuitive digital art.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-6">
-              <Link href="/contact" className="h-14 px-10 flex items-center justify-center bg-primary text-white rounded-full font-bold tracking-[0.2em] uppercase text-[11px] shadow-[0_0_40px_rgba(0,186,242,0.3)] hover:scale-105 hover:shadow-primary/50 transition-all">
-                Initiate Deployment
+            <div className="flex flex-col sm:flex-row gap-6 pt-4">
+              <Link href="/contact" className="h-16 px-12 flex items-center justify-center bg-primary text-white rounded-full font-bold tracking-[0.2em] uppercase text-[10px] shadow-[0_0_30px_rgba(0,186,242,0.4)] hover:scale-105 hover:shadow-primary/60 transition-all group">
+                Initiate Contact <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
-              <Link href="/expertise" className="h-14 px-10 flex items-center justify-center cyber-glass border border-white/10 text-white rounded-full font-bold tracking-[0.2em] uppercase text-[11px] hover:bg-white/5 transition-all group">
-                Analyze Stack <Cpu className="ml-3 w-4 h-4 group-hover:rotate-12 transition-transform" />
+              <Link href="/expertise" className="h-16 px-12 flex items-center justify-center cyber-glass border border-white/10 text-white rounded-full font-bold tracking-[0.2em] uppercase text-[10px] hover:bg-white/5 transition-all group">
+                Analyze Infrastructure <Cpu className="ml-3 w-4 h-4 group-hover:rotate-12 transition-transform text-secondary" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-8 pt-10 border-t border-white/5">
+            <div className="grid grid-cols-3 gap-6 pt-12 border-t border-white/5">
               {[
-                { label: "Architecture", value: "Cloud-First" },
-                { label: "Integrity", value: "Enterprise" },
-                { label: "Performance", value: "Lighthouse 100" }
+                { label: "Stability", value: "Enterprise", icon: ShieldCheck },
+                { label: "Performance", value: "Sub-100ms", icon: Zap },
+                { label: "Logic", value: "ACID Compliant", icon: Layers }
               ].map((stat, i) => (
-                <div key={i}>
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1 font-bold">{stat.label}</p>
-                  <p className="text-sm font-bold text-white/80">{stat.value}</p>
+                <div key={i} className="space-y-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <stat.icon className="w-3 h-3 text-primary/60" />
+                    <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-bold">{stat.label}</p>
+                  </div>
+                  <p className="text-xs md:text-sm font-bold text-white/90">{stat.value}</p>
                 </div>
               ))}
             </div>
           </motion.div>
 
-          {/* Right Side: Visual Artifact */}
+          {/* Right Side: The Luminous Artifact */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, rotateY: 15 }}
+            style={{ y: y1 }}
+            initial={{ opacity: 0, scale: 0.95, rotateY: 20 }}
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-            transition={{ duration: 1.2, delay: 0.2 }}
-            className="relative perspective-1000 hidden lg:block"
+            transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="relative hidden lg:block"
           >
-            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden cyber-glass border-white/10 group">
+            <div className="relative aspect-[4/5] rounded-[4rem] overflow-hidden cyber-glass border-white/10 group shadow-2xl">
               <Image 
                 src={heroImage?.imageUrl || "https://picsum.photos/seed/talha/800/1000"} 
-                alt="Talha Durrani"
+                alt="Talha Durrani - Digital Architect"
                 fill
-                className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0"
+                className="object-cover transition-transform duration-1000 group-hover:scale-110 brightness-[0.85] group-hover:brightness-100 grayscale-[40%] group-hover:grayscale-0"
                 priority
                 data-ai-hint="professional architect"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-90" />
               
-              {/* Floating UI Elements */}
+              {/* Floating Luminous Widgets */}
               <motion.div 
                 animate={{ y: [0, -15, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-12 -left-8 cyber-glass p-4 rounded-2xl border-primary/20 backdrop-blur-3xl"
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-16 -left-12 cyber-glass p-5 rounded-3xl border-primary/20 backdrop-blur-3xl shadow-xl luminous-glow"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
-                    <Zap size={20} />
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                    <Zap size={24} className="animate-pulse" />
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-widest font-bold text-white/40">Latency</p>
-                    <p className="text-lg font-bold">12ms</p>
+                    <p className="text-[9px] uppercase tracking-widest font-black text-white/40">Efficiency</p>
+                    <p className="text-xl font-bold">99.9%</p>
                   </div>
                 </div>
               </motion.div>
 
               <motion.div 
                 animate={{ y: [0, 20, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute bottom-24 -right-12 cyber-glass p-6 rounded-3xl border-secondary/20 backdrop-blur-3xl"
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute bottom-32 -right-8 cyber-glass p-7 rounded-[2.5rem] border-secondary/20 backdrop-blur-3xl shadow-xl"
               >
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex items-center gap-3">
                     <Layers className="text-secondary w-5 h-5" />
-                    <span className="text-[10px] uppercase tracking-widest font-bold">ERP Core</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-white/80">ERP Core Active</span>
                   </div>
-                  <div className="flex gap-1">
-                    {[1, 2, 3, 4].map(i => (
-                      <div key={i} className="h-1 w-6 bg-secondary/30 rounded-full" />
+                  <div className="flex gap-1.5">
+                    {[1, 2, 3, 4, 5].map(i => (
+                      <div key={i} className="h-1.5 w-6 bg-secondary/30 rounded-full overflow-hidden">
+                        <motion.div 
+                          animate={{ x: ["-100%", "100%"] }}
+                          transition={{ duration: 2, repeat: Infinity, delay: i * 0.2 }}
+                          className="w-full h-full bg-secondary shadow-[0_0_8px_rgba(0,242,186,0.6)]"
+                        />
+                      </div>
                     ))}
                   </div>
                 </div>
               </motion.div>
             </div>
 
-            {/* Background Glow */}
-            <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/20 blur-[120px] rounded-full opacity-30 animate-pulse" />
+            {/* Aura Glow */}
+            <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-primary/20 blur-[150px] rounded-full opacity-30 animate-pulse-soft" />
           </motion.div>
 
         </div>
-      </div>
-
-      {/* Extreme Visual Elements: Transcendental Bloom */}
-      <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-primary/5 blur-[160px] opacity-20 rounded-full" />
-        <div className="absolute bottom-0 left-0 w-[40vw] h-[40vw] bg-secondary/5 blur-[160px] opacity-20 rounded-full" />
       </div>
     </div>
   );
