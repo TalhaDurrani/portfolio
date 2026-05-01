@@ -1,30 +1,29 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 300 69% 4%;
-    --foreground: 0 0% 100%;
-    --card: 300 69% 4%;
-    --card-foreground: 0 0% 100%;
-    --popover: 300 69% 4%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 304 78% 67%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 180 100% 45%;
-    --secondary-foreground: 300 69% 4%;
-    --muted: 300 69% 15%;
-    --muted-foreground: 0 0% 70%;
-    --accent: 180 100% 45%;
-    --accent-foreground: 300 69% 4%;
+    --background: 222 47% 2%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 4%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 4%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 160 84% 39%;
+    --secondary-foreground: 222 47% 2%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 2%;
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 304 78% 67% / 0.1;
-    --input: 304 78% 67% / 0.1;
-    --ring: 304 78% 67%;
-    --radius: 1rem;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 199 89% 48%;
+    --radius: 0.75rem;
   }
 }
 
@@ -39,32 +38,19 @@
 }
 
 @layer components {
-  .liquid-glass {
-    @apply bg-white/[0.01] backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)];
+  .cyber-glass {
+    @apply bg-white/[0.02] backdrop-blur-2xl border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.8)];
   }
   
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-primary;
   }
-  
-  .animate-blob {
-    animation: blob 7s infinite;
-  }
-  
-  .animate-blob-reverse {
-    animation: blob 10s infinite reverse;
-  }
 
-  @keyframes blob {
-    0% { transform: translate(0px, 0px) scale(1); }
-    33% { transform: translate(30px, -50px) scale(1.1); }
-    66% { transform: translate(-20px, 20px) scale(0.9); }
-    100% { transform: translate(0px, 0px) scale(1); }
+  .grid-pattern {
+    background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
-}
-
-.matrix-bg {
-  mask-image: linear-gradient(to bottom, transparent, black, transparent);
 }
 
 .scroll-container {

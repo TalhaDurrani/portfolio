@@ -1,89 +1,74 @@
-
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { 
-  Code2, 
-  Palette, 
-  Zap, 
-  Layers, 
-  ArrowUpRight, 
-  Cpu, 
-  Globe, 
-  Monitor,
-  Send,
-  Loader2,
-  CheckCircle2,
-  Package,
-  LineChart,
-  Figma,
-  Smartphone
-} from 'lucide-react';
-import Navbar from '@/components/Navbar';
+import React from 'react';
 import Hero from '@/components/Hero';
-import Expertise from '@/components/Expertise';
-import Artifacts from '@/components/Artifacts';
-import Proposition from '@/components/Proposition';
-import ContactForm from '@/components/ContactForm';
+import { motion } from 'framer-motion';
+import { Code2, Layers, Cpu, Globe, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Home() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
-  });
-
   return (
-    <main className="relative min-h-screen overflow-x-hidden selection:bg-primary/30">
-      {/* Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-secondary z-[100] origin-left"
-        style={{ scaleX }}
-      />
+    <main className="relative overflow-x-hidden">
+      <Hero />
 
-      {/* Background Orbs */}
-      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/20 blur-[120px] rounded-full animate-blob" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/15 blur-[120px] rounded-full animate-blob-reverse" />
-      </div>
+      {/* Philosophy Section */}
+      <section className="py-32 px-6 container mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <h2 className="text-xs uppercase tracking-[0.4em] text-primary font-bold">The Vision</h2>
+            <h3 className="text-5xl md:text-7xl font-bold tracking-tighter leading-tight">
+              Bridging Complexity <br />With <span className="text-gradient">Elegance.</span>
+            </h3>
+            <p className="text-xl text-muted-foreground font-light leading-relaxed">
+              I specialize in transforming fragmented business needs into unified, high-performance digital ecosystems. Whether it's a pixel-perfect interface or a multi-country ERP deployment, my focus remains on speed, security, and human-centric design.
+            </p>
+            <div className="flex gap-4">
+              <Link href="/expertise" className="group flex items-center gap-2 text-primary font-bold uppercase tracking-widest text-sm">
+                Explore Expertise <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+              </Link>
+            </div>
+          </motion.div>
 
-      <Navbar />
-
-      <section id="genesis">
-        <Hero />
-      </section>
-
-      <section id="expertise" className="py-24 px-6 md:px-12 lg:px-24">
-        <Expertise />
-      </section>
-
-      <section id="artifacts" className="py-24 px-6 md:px-12 lg:px-24 bg-white/[0.02]">
-        <Artifacts />
-      </section>
-
-      <section id="proposition" className="py-24 px-6 md:px-12 lg:px-24">
-        <Proposition />
-      </section>
-
-      <section id="contact" className="py-24 px-6 md:px-12 lg:px-24 bg-white/[0.02]">
-        <ContactForm />
-      </section>
-
-      <footer className="py-12 px-6 md:px-24 text-center border-t border-white/5">
-        <div className="flex flex-col items-center gap-6">
-          <p className="text-4xl font-headline tracking-tighter text-white font-bold opacity-20">TALHA.DURRANI</p>
-          <div className="flex gap-8 text-muted-foreground text-sm tracking-widest uppercase">
-            <a href="#" className="hover:text-primary transition-colors">LinkedIn</a>
-            <a href="#" className="hover:text-primary transition-colors">GitHub</a>
-            <a href="#" className="hover:text-primary transition-colors">Twitter</a>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              { icon: Code2, label: "Full Stack", value: "Scalable" },
+              { icon: Layers, label: "UI/UX", value: "Immersive" },
+              { icon: Cpu, label: "Odoo ERP", value: "Optimized" },
+              { icon: Globe, label: "Global", value: "Ready" }
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="cyber-glass p-8 rounded-3xl border-white/5 flex flex-col items-center text-center gap-4 hover:border-primary/20 transition-all"
+              >
+                <stat.icon className="text-primary w-8 h-8" />
+                <div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-1">{stat.label}</div>
+                  <div className="text-2xl font-bold tracking-tighter">{stat.value}</div>
+                </div>
+              </motion.div>
+            ))}
           </div>
-          <p className="text-muted-foreground/40 text-xs">
-            © {new Date().getFullYear()} Talha Durrani. All Rights Reserved. Forged in Liquid Glass.
-          </p>
         </div>
-      </footer>
+      </section>
+
+      {/* Featured Callout */}
+      <section className="py-24 bg-primary/5 border-y border-primary/10">
+        <div className="container mx-auto px-6 text-center">
+          <h4 className="text-3xl md:text-5xl font-bold tracking-tighter mb-8">Ready to initiate the next phase?</h4>
+          <Link href="/contact" className="inline-flex h-14 items-center justify-center px-12 rounded-full bg-primary text-white font-bold tracking-widest uppercase text-xs hover:scale-105 transition-all shadow-[0_0_30px_rgba(0,186,242,0.3)]">
+            Start a Deployment
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,44 +1,40 @@
-
 "use client";
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const Navbar = () => {
+  const pathname = usePathname();
   const navItems = [
-    { name: '01 Expertise', href: '#expertise' },
-    { name: '02 Artifacts', href: '#artifacts' },
-    { name: '03 Contact', href: '#contact' },
+    { name: 'Expertise', href: '/expertise' },
+    { name: 'Artifacts', href: '/artifacts' },
+    { name: 'Contact', href: '/contact' },
   ];
 
   return (
     <motion.nav 
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "circOut" }}
-      className="fixed top-8 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-2xl"
+      className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-4xl"
     >
-      <div className="liquid-glass rounded-full px-6 py-4 flex items-center justify-between">
-        <motion.div 
-          whileHover={{ scale: 1.05 }}
-          className="text-lg font-bold tracking-tighter text-gradient cursor-pointer"
-        >
+      <div className="cyber-glass rounded-full px-8 py-4 flex items-center justify-between border-white/5">
+        <Link href="/" className="text-xl font-bold tracking-tighter text-gradient hover:scale-105 transition-transform">
           TALHA.DURRANI
-        </motion.div>
+        </Link>
         
-        <div className="hidden md:flex gap-8">
-          {navItems.map((item, index) => (
-            <motion.a
+        <div className="hidden md:flex gap-10">
+          {navItems.map((item) => (
+            <Link
               key={item.name}
               href={item.href}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 + index * 0.1, duration: 0.5 }}
-              whileHover={{ scale: 1.1, color: "var(--primary)" }}
-              className="text-xs font-medium tracking-widest text-muted-foreground uppercase hover:text-white transition-all"
+              className={`text-[11px] font-bold tracking-[0.2em] uppercase transition-all hover:text-primary ${
+                pathname === item.href ? 'text-primary' : 'text-muted-foreground/60'
+              }`}
             >
               {item.name}
-            </motion.a>
+            </Link>
           ))}
         </div>
 
@@ -46,10 +42,10 @@ const Navbar = () => {
           whileTap={{ scale: 0.95 }}
           className="md:hidden text-white"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect y="4" width="20" height="2" fill="currentColor" />
-            <rect y="9" width="20" height="2" fill="currentColor" />
-            <rect y="14" width="20" height="2" fill="currentColor" />
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </motion.button>
       </div>
