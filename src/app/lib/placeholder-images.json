@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "hero-portrait",
+      "description": "Professional digital architect visualization",
+      "imageUrl": "https://picsum.photos/seed/talha-hero/1200/1600",
+      "imageHint": "professional tech architect"
+    },
+    {
+      "id": "process-discovery",
+      "description": "Strategic planning and architecture",
+      "imageUrl": "https://picsum.photos/seed/discovery/800/600",
+      "imageHint": "tech strategy meeting"
+    }
+  ]
+}
