@@ -9,7 +9,8 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const Hero = () => {
-  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-portrait');
+  // Use the provided image for the hero portrait
+  const heroImageUrl = '/TalhaDurrani.jpeg';
   const { scrollY } = useScroll();
   const y1 = useTransform(scrollY, [0, 500], [0, 150]);
 
@@ -36,9 +37,9 @@ const Hero = () => {
             </div>
 
             <div className="space-y-6">
-              <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter leading-[0.85] text-white">
+              <h1 className="text-5xl md:text-6xl lg:text-[5.5rem] font-semibold tracking-tighter leading-[0.85] text-white">
                 Engineering <br />
-                <span className="text-gradient">Digital Legacy.</span>
+                <span className="">Digital Legacy.</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground font-light leading-relaxed max-w-2xl">
                 I build high-performance <span className="text-white font-medium border-b border-primary/40 pb-0.5">Next.js Ecosystems</span>, 
@@ -78,11 +79,11 @@ const Hero = () => {
             initial={{ opacity: 0, scale: 0.95, rotateY: 20 }}
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="relative hidden lg:block max-w-[400px] mx-auto w-full"
+            className="relative hidden lg:block max-w-[520px] mx-auto w-full"
           >
-            <div className="relative aspect-[4/5] rounded-[3rem] overflow-hidden cyber-glass border-white/10 group shadow-2xl">
+            <div className="relative aspect-[3/4] rounded-[3.5rem] overflow-hidden cyber-glass border-white/10 group shadow-2xl">
               <Image 
-                src={heroImage?.imageUrl || "https://picsum.photos/seed/talha/800/1000"} 
+                src={heroImageUrl}
                 alt="Talha Durrani - Digital Architect"
                 fill
                 className="object-cover transition-transform duration-1000 group-hover:scale-110 brightness-[0.7] group-hover:brightness-[0.85] grayscale-[20%] group-hover:grayscale-0"
