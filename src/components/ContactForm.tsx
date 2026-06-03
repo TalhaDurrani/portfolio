@@ -28,7 +28,7 @@ const ContactForm = () => {
             Ready to elevate your digital presence? Transmit your query and let's forge something extraordinary.
           </p>
           
-          <div className="space-y-8">
+          {/* <div className="space-y-8">
             <div className="flex gap-6 items-center">
               <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-secondary">
                 <Terminal size={20} />
@@ -50,7 +50,7 @@ const ContactForm = () => {
                 </p>
               </div>
             </div>
-          </div>
+          </div> */}
         </div>
 
         <div className="relative">

@@ -22,7 +22,7 @@ const Navbar = () => {
         className="cyber-glass rounded-full px-4 md:px-10 py-3 flex items-center justify-between md:justify-start gap-6 md:gap-12 border-white/10 pointer-events-auto max-w-fit mx-auto"
       >
         <Link href="/" className="text-base md:text-xl font-bold tracking-tighter text-gradient hover:scale-105 transition-transform shrink-0">
-          TALHA.DURRANI
+          Talha Durrani
         </Link>
         
         <div className="flex items-center gap-4 md:gap-10">
