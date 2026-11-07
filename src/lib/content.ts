@@ -79,25 +79,6 @@ export const projects = [
   },
   {
     "sheet": "05",
-    "slug": "usman-wedding-card",
-    "title": "Usman Wedding Card",
-    "discipline": "Events / Web",
-    "description": "A wedding invitation website built with Next.js.",
-    "systems": [
-      "Next.js",
-      "Vercel"
-    ],
-    "spec": {
-      "value": "Next.js",
-      "label": "Wedding invitation"
-    },
-    "image": "/projects/usman-wedding-card.png",
-    "href": "https://usman-wedding-card.vercel.app",
-    "repo": "#",
-    "imageKind": "Website screenshot"
-  },
-  {
-    "sheet": "06",
     "slug": "bsgt",
     "title": "Bridgestone Global Transport",
     "discipline": "Transport / Web",
@@ -116,26 +97,26 @@ export const projects = [
     "imageKind": "Website screenshot"
   },
   {
-    "sheet": "07",
+    "sheet": "06",
     "slug": "nails-by-rimal",
     "title": "Nails by Rimal",
     "discipline": "Beauty / Web",
-    "description": "A Next.js website project for Nails by Rimal. Its latest Vercel deployment failed.",
+    "description": "A Next.js storefront for handmade, reusable press-on nails, with collections, bundles, and order tracking.",
     "systems": [
       "Next.js",
       "Vercel"
     ],
     "spec": {
       "value": "Next.js",
-      "label": "Deployment unavailable"
+      "label": "Press-on nail storefront"
     },
-    "image": "/projects/nails-by-rimal.svg",
+    "image": "/projects/nails-by-rimal.png",
     "href": "#",
     "repo": "#",
-    "imageKind": "Project cover"
+    "imageKind": "Website screenshot"
   },
   {
-    "sheet": "08",
+    "sheet": "07",
     "slug": "dr-munir-ahmad",
     "title": "Dr. Munir Ahmad",
     "discipline": "Professional / Web",
@@ -154,7 +135,7 @@ export const projects = [
     "imageKind": "Website screenshot"
   },
   {
-    "sheet": "09",
+    "sheet": "08",
     "slug": "skyverse-edu",
     "title": "Skyverse Edu",
     "discipline": "Education / Web",
@@ -173,7 +154,7 @@ export const projects = [
     "imageKind": "Website screenshot"
   },
   {
-    "sheet": "10",
+    "sheet": "09",
     "slug": "dev-nest",
     "title": "Dev Nest",
     "discipline": "Web / Development",
@@ -192,7 +173,7 @@ export const projects = [
     "imageKind": "Website screenshot"
   },
   {
-    "sheet": "11",
+    "sheet": "10",
     "slug": "v0-car-selling-web-app",
     "title": "Car Selling Web App",
     "discipline": "Automotive / Web",
@@ -211,7 +192,7 @@ export const projects = [
     "imageKind": "Project cover"
   },
   {
-    "sheet": "12",
+    "sheet": "11",
     "slug": "v0-task-flow",
     "title": "Task Flow",
     "discipline": "Productivity / Web",
