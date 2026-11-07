@@ -1,57 +1,89 @@
 "use client";
-
-import React from 'react';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-
-const Navbar = () => {
-  const pathname = usePathname();
-  const navItems = [
-    { name: 'Expertise', href: '/expertise' },
-    { name: 'Artifacts', href: '/artifacts' },
-    { name: 'Contact', href: '/contact' },
-  ];
-
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Menu, ArrowUpRight } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+  SheetTitle,
+  SheetDescription,
+  SheetClose,
+} from "@/components/ui/sheet";
+import { useEffects } from "./Effects";
+const links = [
+  ["Work", "/artifacts"],
+  ["Expertise", "/expertise"],
+  ["Contact", "/contact"],
+];
+export default function Navbar() {
+  const path = usePathname();
+  const { reduced, toggle } = useEffects();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(scrollY > 60);
+    update();
+    addEventListener("scroll", update, { passive: true });
+    return () => removeEventListener("scroll", update);
+  }, []);
   return (
-    <div className="fixed top-8 left-0 right-0 z-50 flex justify-center px-4 md:px-6 pointer-events-none">
-      <motion.nav 
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 100, damping: 20 }}
-        className="cyber-glass rounded-full px-4 md:px-10 py-3 flex items-center justify-between md:justify-start gap-6 md:gap-12 border-white/10 pointer-events-auto max-w-fit mx-auto"
-      >
-        <Link href="/" className="text-base md:text-xl font-bold tracking-tighter text-gradient hover:scale-105 transition-transform shrink-0">
-          Talha Durrani
+    <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>
+      <nav className="glass nav" aria-label="Main navigation">
+        <Link href="/" className="brand">
+          <span className="brand-mark">
+            t<span>.</span>
+          </span>
+          <span>
+            Talha Durrani
+            <span className="brand-sub">
+              Design-minded. Engineering-driven.
+            </span>
+          </span>
         </Link>
-        
-        <div className="flex items-center gap-4 md:gap-10">
-          {navItems.map((item) => (
+        <div className="desktop-links">
+          {links.map(([name, href]) => (
             <Link
-              key={item.name}
-              href={item.href}
-              className={`text-[9px] md:text-[11px] font-bold tracking-[0.2em] uppercase transition-all hover:text-primary relative group ${
-                pathname === item.href ? 'text-primary' : 'text-muted-foreground/60'
-              }`}
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
             >
-              {item.name}
-              {pathname === item.href && (
-                <motion.div 
-                  layoutId="nav-underline"
-                  className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full shadow-[0_0_10px_rgba(0,186,242,0.8)]"
-                />
-              )}
+              {name}
+              <span className="nav-dot" />
             </Link>
           ))}
         </div>
-
-        <div className="hidden lg:flex items-center gap-3 border-l border-white/10 pl-8 ml-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_8px_rgba(0,242,186,0.8)] animate-pulse" />
-          <span className="text-[9px] uppercase tracking-widest font-bold text-white/30 whitespace-nowrap">Core Active</span>
-        </div>
-      </motion.nav>
-    </div>
+        <button
+          className="effects-button"
+          onClick={toggle}
+          aria-pressed={reduced}
+          title="Reduce effects"
+        >
+          {reduced ? "Effects off" : "Effects on"}
+          <span className={reduced ? "" : "status-dot"} />
+        </button>
+        <Sheet>
+          <SheetTrigger asChild>
+            <button className="mobile-menu" aria-label="Open navigation">
+              <Menu size={20} />
+            </button>
+          </SheetTrigger>
+          <SheetContent className="mobile-sheet">
+            <SheetTitle>Explore the studio</SheetTitle>
+            <SheetDescription>
+              Work, capabilities, and a conversation.
+            </SheetDescription>
+            {links.map(([name, href]) => (
+              <SheetClose asChild key={href}>
+                <Link href={href}>
+                  {name}
+                  <ArrowUpRight />
+                </Link>
+              </SheetClose>
+            ))}
+          </SheetContent>
+        </Sheet>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

@@ -1,144 +1,198 @@
-
 "use client";
 
-import React, { useRef } from 'react';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Palette, Code2, Layers, Figma, Database, TrendingUp } from 'lucide-react';
+import { useEffect, useRef, useState } from "react";
+import { useEffects } from "./Effects";
 
-const Card = ({ title, description, icon: Icon, children, delay }: any) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+import Link from "next/link";
 
-  const mouseXSpring = useSpring(x);
-  const mouseYSpring = useSpring(y);
+import { motion } from "motion/react";
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["17.5deg", "-17.5deg"]);
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-17.5deg", "17.5deg"]);
+import {
+  ArrowUpRight,
+  Layers,
+  Smartphone,
+  Bot,
+  Code2,
+  Workflow,
+  PanelsTopLeft,
+} from "lucide-react";
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = (e.target as HTMLElement).getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    const mouseX = e.clientX - rect.left;
-    const mouseY = e.clientY - rect.top;
-    const xPct = (mouseX / width) - 0.5;
-    const yPct = (mouseY / height) - 0.5;
-    x.set(xPct);
-    y.set(yPct);
+import { disciplines, extraSkills } from "@/lib/content";
+
+const icons = [PanelsTopLeft, Smartphone, Code2, Workflow, Bot, Layers];
+
+export default function Expertise({ full = false }: { full?: boolean }) {
+  const [active, setActive] = useState(0);
+  const { reduced } = useEffects();
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelHover = () => {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+    hoverTimer.current = null;
   };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
+  const select = (index: number) => {
+    cancelHover();
+    setActive(index);
   };
+  const preview = (index: number, pointerType: string) => {
+    cancelHover();
+    if (pointerType !== "touch") {
+      hoverTimer.current = setTimeout(() => {
+        setActive(index);
+        hoverTimer.current = null;
+      }, 100);
+    }
+  };
+  useEffect(() => () => {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+  }, []);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay }}
-      viewport={{ once: true }}
-      style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative h-[500px] w-full liquid-glass rounded-3xl p-8 group overflow-hidden border-white/5"
-    >
-      <div style={{ transform: "translateZ(75px)" }} className="relative z-10 h-full flex flex-col">
-        <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-          <Icon className="text-primary w-6 h-6" />
-        </div>
-        <h3 className="text-3xl font-bold tracking-tighter mb-4">{title}</h3>
-        <p className="text-muted-foreground font-light leading-relaxed mb-auto">
-          {description}
-        </p>
-        
-        <div className="mt-8">
-          {children}
-        </div>
-      </div>
-
-      {/* Card Decoration */}
-      <div className="absolute top-0 right-0 p-4 opacity-5">
-        <Icon size={120} />
-      </div>
-      
-      {/* Light Sweep */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-    </motion.div>
-  );
-};
-
-const Expertise = () => {
-  return (
-    <div className="container mx-auto">
-      <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+    <section className={`expertise-section ${full ? "atlas" : ""}`}>
+      <div className="section-heading">
         <div>
-          <h2 className="text-xs tracking-[0.3em] uppercase text-primary font-bold mb-4">Core Competencies</h2>
-          <h3 className="text-4xl md:text-6xl font-bold tracking-tighter">Multidisciplinary Matrix</h3>
+          <p className="eyebrow">02 / Connected capabilities</p>
+
+          <h2>
+            Different disciplines.
+            <br />
+            <em>One connected mind.</em>
+          </h2>
         </div>
-        <p className="max-w-md text-muted-foreground font-light leading-relaxed text-sm md:text-base">
-          A unique fusion of technical complexity and visual refinement, 
-          bridging the gap between code, art, and enterprise logic.
-        </p>
+
+        {!full && (
+          <Link className="text-link" href="/expertise">
+            Explore the ecosystem <ArrowUpRight size={16} />
+          </Link>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <Card
-          title="UI/UX Engineering"
-          delay={0.1}
-          description="Crafting interfaces that breathe. From deep behavioral psychology to pixel-perfect Figma prototypes that seamlessly translate into production-ready React components."
-          icon={Palette}
-        >
-          <div className="flex items-center gap-4 text-xs tracking-widest uppercase text-muted-foreground/60">
-            <Figma className="w-4 h-4" />
-            <span>Design Systems</span>
-            <div className="h-px flex-grow bg-white/10" />
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {['Animation', 'Typography', 'Psychology', 'Branding'].map(s => (
-              <span key={s} className="px-3 py-1 bg-white/5 rounded-full border border-white/10">{s}</span>
-            ))}
-          </div>
-        </Card>
+      <div className="constellation-layout">
+        <div className="constellation">
+          <svg className="connections" viewBox="0 0 600 460" aria-hidden="true">
+            <defs>
+              <radialGradient id="halo">
+                <stop stopColor="#8de6ef" stopOpacity=".15" />
 
-        <Card
-          title="Full-Stack Ecosystems"
-          delay={0.2}
-          description="Architecting resilient digital infrastructure. Next.js, Node.js, and complex PostgreSQL schemas designed for performance, security, and infinite scalability."
-          icon={Code2}
-        >
-          <div className="flex items-center gap-4 text-xs tracking-widest uppercase text-muted-foreground/60">
-            <Database className="w-4 h-4" />
-            <span>Data Flow</span>
-            <div className="h-px flex-grow bg-white/10" />
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {['TypeScript', 'Next.js', 'Redis', 'WebSockets'].map(s => (
-              <span key={s} className="px-3 py-1 bg-white/5 rounded-full border border-white/10">{s}</span>
-            ))}
-          </div>
-        </Card>
+                <stop offset="1" stopColor="#8de6ef" stopOpacity="0" />
+              </radialGradient>
+            </defs>
 
-        <Card
-          title="Odoo ERP Architecture"
-          delay={0.3}
-          description="Business optimization redefined. Certified Odoo expertise to streamline supply chains, financial operations, and complex business workflows into a unified digital core."
-          icon={Layers}
-        >
-          <div className="flex items-center gap-4 text-xs tracking-widest uppercase text-muted-foreground/60">
-            <TrendingUp className="w-4 h-4" />
-            <span>Optimization</span>
-            <div className="h-px flex-grow bg-white/10" />
+            <circle cx="300" cy="230" r="210" fill="url(#halo)" />
+
+            <circle cx="300" cy="230" r="145" fill="none" stroke="#ffffff12" />
+
+            <circle cx="300" cy="230" r="205" fill="none" stroke="#ffffff08" />
+
+            {[
+              [100, 65],
+
+              [500, 65],
+
+              [100, 230],
+
+              [500, 230],
+
+              [100, 395],
+
+              [500, 395],
+            ].map(([x, y], i) => (
+              <path
+                key={i}
+
+                d={`M300 230 Q${x} 230 ${x} ${y}`}
+
+                className={active === i ? "connection active" : "connection"}
+              />
+            ))}
+          </svg>
+
+          <div className="mind-core glass">
+            <span className="brand-mark">t.</span>
+
+            <small>Design × Engineering</small>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {['Accounting', 'Logistics', 'CRM', 'Custom Dev'].map(s => (
-              <span key={s} className="px-3 py-1 bg-white/5 rounded-full border border-white/10">{s}</span>
+
+          {disciplines.map((d, i) => {
+            const Icon = icons[i];
+
+            return (
+              <button
+                key={d.id}
+
+                className={`domain domain-${i} glass ${active === i ? "selected" : ""}`}
+
+                onPointerEnter={(event) => {
+                  preview(i, event.pointerType);
+                }}
+                onPointerLeave={cancelHover}
+                onClick={() => select(i)}
+
+                onFocus={() => select(i)}
+
+                aria-pressed={active === i}
+
+                aria-controls={`domain-detail-${i}`}
+              >
+                <Icon size={20} />
+
+                <span>
+                  {d.label}
+
+                  <small>
+                    {d.id} / {d.area}
+                  </small>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="capability-inspector">
+          <div className="capability-selectors" role="group" aria-label="Explore skill areas">
+            {disciplines.map((d, i) => (
+              <button
+                key={d.id}
+                className={`capability-selector ${active === i ? "selected" : ""}`}
+                onPointerEnter={event => preview(i, event.pointerType)}
+                onPointerLeave={cancelHover}
+                onFocus={() => select(i)}
+                onClick={() => select(i)}
+                aria-pressed={active === i}
+                aria-controls={`domain-detail-${i}`}
+              >
+                <span className="eyebrow">Domain / {d.id}</span>
+                <span>{d.title}</span>
+              </button>
             ))}
           </div>
-        </Card>
+          <div className="capability-stage">
+            {disciplines.map((d, i) => (
+              <motion.article
+                key={d.id}
+                id={`domain-detail-${i}`}
+                className={`capability-panel glass ${active === i ? "selected" : ""}`}
+                aria-hidden={active !== i}
+                initial={false}
+                animate={{ opacity: active === i ? 1 : 0, y: active === i ? 0 : 6 }}
+                transition={{ duration: reduced ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="eyebrow">Domain / {d.id}</p>
+                <h3>{d.title}</h3>
+                <p>{d.description}</p>
+                <ul className="tech-list">{d.stack.map(t => <li key={t}>{t}</li>)}</ul>
+              </motion.article>
+            ))}
+          </div>
+        </div>
       </div>
-    </div>
+
+      <details className="skills-inventory">
+        <summary>
+          Explore the complete toolkit <span>↗</span>
+        </summary>
+
+        <p>{extraSkills.join(" · ")}</p>
+      </details>
+    </section>
   );
-};
-
-export default Expertise;
+}

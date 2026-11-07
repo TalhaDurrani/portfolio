@@ -1,95 +1,71 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import Navbar from '@/components/Navbar';
-import { Inter } from 'next/font/google';
-import { MessageCircle } from 'lucide-react';
-import Link from 'next/link';
+import type { Metadata } from "next";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+
+import { MessageCircle } from "lucide-react";
+
+import Navbar from "@/components/Navbar";
+
+import Footer from "@/components/Footer";
+
+import Effects from "@/components/Effects";
+
+import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
+const display = Space_Grotesk({
+  subsets: ["latin"],
+
+  variable: "--font-display",
+});
+
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: 'Talha Durrani | Digital Architect & Enterprise Strategist',
+  title: "Talha Durrani | Full Stack Engineer at Sigma Square",
+
   description:
-    'Specializing in high-performance Full-Stack ecosystems, luminous UI/UX engineering, and certified Odoo ERP architecture.',
+    "Full Stack Engineer at Sigma Square specializing in React, Next.js, TypeScript, Supabase, and Odoo/ERP development. Building scalable web and mobile products with AI-assisted workflows.",
 };
-
-function WhatsAppButton() {
-  return (
-    <Link
-      href="https://wa.me/923074278786"
-      target="_blank"
-      className="fixed bottom-6 right-6 z-50 group"
-    >
-      <div className="relative">
-        {/* Glow */}
-        <div className="absolute inset-0 rounded-full bg-primary/40 blur-xl opacity-70 group-hover:opacity-100 transition" />
-
-        {/* Button */}
-        <div className="cyber-glass w-14 h-14 rounded-full flex items-center justify-center border border-primary/30 hover:scale-110 transition-transform duration-300 shadow-lg">
-          <MessageCircle className="text-primary w-6 h-6" />
-        </div>
-
-        {/* Pulse */}
-        <span className="absolute inset-0 rounded-full border border-primary/30 animate-ping" />
-      </div>
-    </Link>
-  );
-}
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="font-sans antialiased bg-background text-white min-h-screen flex flex-col">
-        <Navbar />
+    <html
+      lang="en"
 
-        <div className="flex-grow">{children}</div>
+      className={`${inter.variable} ${display.variable} ${mono.variable}`}
+    >
+      <body>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
 
-        {/* WhatsApp Button */}
-        <WhatsAppButton />
+        <Effects>
+          <Navbar />
 
-        <footer className="py-24 px-6 border-t border-white/5 bg-black/20">
-          <div className="container mx-auto">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-12">
+          {children}
 
-              <div className="text-3xl font-black tracking-[ -0.05em] text-gradient">
-                Talha Durrani
-              </div>
+          <a
+            className="whatsapp glass"
 
-              <div className="flex gap-12 text-muted-foreground text-[10px] font-black uppercase tracking-[0.3em]">
-                <a
-                  href="https://www.linkedin.com/in/talha-durrani-29a3813bb/"
-                  target="_blank"
-                  className="hover:text-primary transition-colors"
-                >
-                  LinkedIn
-                </a>
+            href="https://wa.me/923074278786"
 
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  className="hover:text-primary transition-colors"
-                >
-                  GitHub
-                </a>
+            target="_blank"
 
-                <a
-                  href="https://wa.me/923074278786"
-                  target="_blank"
-                  className="hover:text-primary transition-colors"
-                >
-                  WhatsApp
-                </a>
-              </div>
+            rel="noreferrer"
 
-              <p className="text-muted-foreground/30 text-[10px] font-bold uppercase tracking-widest">
-                © {new Date().getFullYear()} Talha Durrani. Engineered for the Next Era.
-              </p>
+            aria-label="Contact on WhatsApp"
+          >
+            <MessageCircle size={21} />
+          </a>
 
-            </div>
-          </div>
-        </footer>
+          <Footer />
+        </Effects>
       </body>
     </html>
   );
